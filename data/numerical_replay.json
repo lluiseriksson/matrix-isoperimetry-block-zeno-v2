@@ -1,0 +1,98 @@
+{
+  "tetrahedral_twirl": {
+    "t": 0.05,
+    "R": 4.0,
+    "gap": 21.333333333333332,
+    "loglog_slope": -1.0049484297968512,
+    "max_watrous_duality_gap": 4.274358644806853e-15,
+    "points": [
+      {
+        "n": 16,
+        "diamond_error": 0.009365854730860462,
+        "watrous_duality_gap": 2.220446049250313e-16,
+        "analytic_diamond": 0.009365854730862322,
+        "thm91_bound": 0.1150803401127185
+      },
+      {
+        "n": 24,
+        "diamond_error": 0.006201295812220148,
+        "watrous_duality_gap": 1.1015494072452725e-16,
+        "analytic_diamond": 0.006201295812217511,
+        "thm91_bound": 0.07478786341763093
+      },
+      {
+        "n": 32,
+        "diamond_error": 0.004635204231581702,
+        "watrous_duality_gap": 5.551115123125783e-17,
+        "analytic_diamond": 0.004635204231581952,
+        "thm91_bound": 0.05538417718837431
+      },
+      {
+        "n": 48,
+        "diamond_error": 0.003079715943161948,
+        "watrous_duality_gap": 8.326672684688674e-17,
+        "analytic_diamond": 0.003079715943162975,
+        "thm91_bound": 0.036459425249250874
+      },
+      {
+        "n": 64,
+        "diamond_error": 0.002305904806770509,
+        "watrous_duality_gap": 1.1102230246251565e-16,
+        "analytic_diamond": 0.002305904806765041,
+        "thm91_bound": 0.02717296907715525
+      },
+      {
+        "n": 96,
+        "diamond_error": 0.001534692961405848,
+        "watrous_duality_gap": 6.659169743405968e-16,
+        "analytic_diamond": 0.0015346929614056815,
+        "thm91_bound": 0.018001862182927923
+      },
+      {
+        "n": 128,
+        "diamond_error": 0.0011500565079642644,
+        "watrous_duality_gap": 5.551115123125783e-16,
+        "analytic_diamond": 0.0011500565079660963,
+        "thm91_bound": 0.01345911784873968
+      },
+      {
+        "n": 192,
+        "diamond_error": 0.0007660635800732785,
+        "watrous_duality_gap": 2.1648264778018067e-15,
+        "analytic_diamond": 0.0007660635800566251,
+        "thm91_bound": 0.00894467657027187
+      },
+      {
+        "n": 256,
+        "diamond_error": 0.000574307788481998,
+        "watrous_duality_gap": 2.1094237467877974e-15,
+        "analytic_diamond": 0.0005743077884925729,
+        "thm91_bound": 0.006698014526685478
+      },
+      {
+        "n": 384,
+        "diamond_error": 0.00038271209997889355,
+        "watrous_duality_gap": 4.274358644806853e-15,
+        "analytic_diamond": 0.0003827120999328748,
+        "thm91_bound": 0.004458362308748173
+      },
+      {
+        "n": 512,
+        "diamond_error": 0.0002869742135722664,
+        "watrous_duality_gap": 1.1934897514720433e-15,
+        "analytic_diamond": 0.0002869742136266118,
+        "thm91_bound": 0.0033411580530901814
+      }
+    ]
+  },
+  "random_regressions": {
+    "seed": 20260810,
+    "single_block_cases": 612,
+    "multiblock_cases": 200,
+    "max_op_ratio_observed": 0.9137043253439304,
+    "max_hs_ratio_observed": 0.9137043253439304,
+    "max_rel_ratio_observed": 0.9137043253439308,
+    "max_multiblock_witness_err": 2.842170943040401e-14
+  },
+  "figure_pdf": "paper/figures/fig1_overview.pdf"
+}

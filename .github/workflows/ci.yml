@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+
+jobs:
+  lean4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Compile standalone Lean 4.36.0 proofs and audit axioms
+        working-directory: lean
+        run: |
+          export LEAN_PATH=.
+          lean -DwarningAsError=true -o ExactComplex.olean ExactComplex.lean
+          lean -DwarningAsError=true -o SymplecticPolygon.olean SymplecticPolygon.lean
+          lean -DwarningAsError=true -o InversionCovariance.olean InversionCovariance.lean
+          lean -DwarningAsError=true -o MatrixAlgebra.olean MatrixAlgebra.lean
+          lean -DwarningAsError=true -o ExactWitnesses.olean ExactWitnesses.lean
+          lean -DwarningAsError=true AuditAxioms.lean > audit_out.txt
+          cat audit_out.txt
+          if grep -E "sorryAx|ofReduceBool|Lean\.trustCompiler" audit_out.txt; then
+            echo "Forbidden axiom detected!" >&2
+            exit 1
+          fi
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install sympy numpy scipy matplotlib pytest
+      - name: Run exact symbolic certificates, numerical replay, and pytest -W error
+        run: |
+          python python/verify_exact.py
+          python python/numerical_and_figures.py
+          pytest -v -W error tests/

@@ -1,0 +1,88 @@
+{
+  "zero_float_ast_certified": true,
+  "thm51_block_commutator": {
+    "block_dim": "2+2 symbolic",
+    "exact_identity": "i[X,-Y] = diag(2 B B*, -2 B* B)",
+    "verified": true
+  },
+  "thm51_qutrit_and_rank4": {
+    "qutrit_target": [
+      1,
+      -1,
+      0
+    ],
+    "qutrit_S2_sq": 16,
+    "qutrit_bound": 16,
+    "rank4_target": [
+      2,
+      1,
+      -2,
+      -1
+    ],
+    "rank4_S2_sq": 48,
+    "rank4_bound": 48,
+    "rank4_int_target": [
+      8,
+      2,
+      -8,
+      -2
+    ],
+    "rank4_int_S2_sq": 160
+  },
+  "thm41_regular_polygons": {
+    "checked_pairs": 16,
+    "exact_sharp_all": true,
+    "sample": [
+      {
+        "m": 3,
+        "d": 2,
+        "osc_exact": "sqrt(3)",
+        "sharp": true
+      },
+      {
+        "m": 3,
+        "d": 3,
+        "osc_exact": "sqrt(3)",
+        "sharp": true
+      },
+      {
+        "m": 3,
+        "d": 4,
+        "osc_exact": "sqrt(3)",
+        "sharp": true
+      },
+      {
+        "m": 3,
+        "d": 5,
+        "osc_exact": "sqrt(3)",
+        "sharp": true
+      }
+    ]
+  },
+  "thm81_tetrahedral_and_covariances": {
+    "tetra_mean_norm_sq": 32,
+    "tetra_gap": "64/3",
+    "tetra_bloch_norm_sq_distribution": {
+      "16": 24
+    },
+    "tetra_depolarizing_eigenvalue": "2*cos(8*sqrt(s))/3 + 1/3",
+    "tetra_depolarizing_series_order2": "1024*s**2/9 - 64*s/3 + 1",
+    "qutrit_m4_exact_cov_var": "1384/3",
+    "qutrit_m5_exact_cov_var": "1017/2",
+    "multiblock_2plus3_m4_exact_cov_var": "1480/3"
+  },
+  "multiblock_witness_and_closure": {
+    "multiblock_osc_A": 3,
+    "multiblock_global_osc": 4,
+    "closure_append_invariant": true,
+    "closure_prepend_invariant": true,
+    "closure_middle_changes_Hgeo": true
+  },
+  "physical_word_bch_symmetry": {
+    "order1_vanishes": true,
+    "order3_nonzero_for_raw_word": true,
+    "order3_invariant_under_reversal": true,
+    "order3_flips_under_sign_inversion": true,
+    "sign_symmetrized_pair_cancels_order3": true
+  }
+}
