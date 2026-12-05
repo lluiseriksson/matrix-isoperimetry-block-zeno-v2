@@ -18,7 +18,7 @@ This repository accompanies Version `v2` of *Matrix Isoperimetry and Diffusion f
 
 2. **AST-Audited Zero-Float Exact Symbolic Verifier (`python/verify_exact.py`)**:
    - Enforced by `tests/test_zero_float_ast.py` to contain zero floating-point literals, zero `float()` calls, and zero `numpy`/`scipy` imports.
-   - Certifies Theorem 5.1 block commutator, qutrit & rank-4 saturation, regular polygon extremizers ($m \in \{3,4,6,8\}, d \in \{2,3,4,5\}$), exact $1/12$ covariance across tetrahedral, qutrit ($m=4,5$), and multi-block ($\mathbb{C}^2 \oplus \mathbb{C}^3$) families, exact closed-form depolarizing eigenvalue $\lambda_\Phi(s) = \frac{1+2\cos(8\sqrt{s})}{3}$, multi-block witness separation, and $O(\tau^3)$ BCH reversal vs.\ sign-inversion behavior.
+   - Certifies Theorem 5.1 block commutator, qutrit & rank-4 saturation, regular polygon extremizers ($m \in \{3,4,6,8\}, d \in \{2,3,4,5\}$), exact $1/12$ covariance across tetrahedral, qutrit ($m=4,5$), and multi-block ($\mathbb{C}^2 \oplus \mathbb{C}^3$) families, exact closed-form depolarizing eigenvalue $\lambda_\Phi(s) = \frac{1+2\cos(8\sqrt{s})}{3}$, multi-block witness separation, and Proposition 9.2 uniform-$S_m$ cubic cancellation + sign-twirl order-5 cancellation.
 
 3. **Deterministic Watrous Primal--Dual Diamond-Norm Replay & Figure Generator (`python/numerical_and_figures.py`)**:
    - Verifies $\|\Phi_{t/n}^n - e^{tQ}\|_\diamond$ via zero-duality-gap ($< 5 \times 10^{-15}$) Watrous primal--dual Choi-matrix bounds, runs $612 + 200$ seeded random qudit & multi-block regressions (`seed=20260810`), and generates vector PDF Figure 1 (`paper/figures/fig1_overview.pdf`).

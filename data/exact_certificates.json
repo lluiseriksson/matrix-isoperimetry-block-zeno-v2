@@ -83,6 +83,10 @@
     "order3_nonzero_for_raw_word": true,
     "order3_invariant_under_reversal": true,
     "order3_flips_under_sign_inversion": true,
-    "sign_symmetrized_pair_cancels_order3": true
+    "sign_symmetrized_pair_cancels_order3": true,
+    "uniform_twirl_cancels_order3_identically": true,
+    "uniform_twirl_order4_equals_Q": true,
+    "uniform_twirl_order5_nonzero": true,
+    "sign_and_order_twirl_cancels_order5": true
   }
 }

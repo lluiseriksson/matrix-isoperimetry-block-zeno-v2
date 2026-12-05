@@ -53,3 +53,7 @@ def test_physical_word_bch_symmetry() -> None:
     assert res["order3_invariant_under_reversal"] is True
     assert res["order3_flips_under_sign_inversion"] is True
     assert res["sign_symmetrized_pair_cancels_order3"] is True
+    assert res["uniform_twirl_cancels_order3_identically"] is True
+    assert res["uniform_twirl_order4_equals_Q"] is True
+    assert res["uniform_twirl_order5_nonzero"] is True
+    assert res["sign_and_order_twirl_cancels_order5"] is True

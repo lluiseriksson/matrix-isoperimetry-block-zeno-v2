@@ -424,12 +424,44 @@ def verify_physical_word_bch_symmetry() -> Dict[str, object]:
     assert c3_sym == sp.zeros(2, 2)
     assert sp.simplify(c2_sym + TWO * I * h_geo(hs)) == sp.zeros(2, 2)
 
+    # Uniform S_4 twirl of single-cycle words: O(tau^1)=O(tau^2)=O(tau^3)=0 identically,
+    # O(tau^4) equals Q(X) identically, O(tau^5) is nonzero, and sign+order twirl kills O(tau^5)!
+    U_list = [trunc_word([hs[idx] for idx in perm], 5) for perm in itertools.permutations(range(4))]
+    avg_AdX = sp.zeros(2, 2)
+    avg_sign_AdX = sp.zeros(2, 2)
+    for U in U_list:
+        Udag = U.H.subs(sp.conjugate(tau), tau)
+        adX = sp.expand(U * X * Udag).applyfunc(
+            lambda e: sum(sp.expand(e).coeff(tau, k) * tau ** k for k in range(6))
+        )
+        avg_AdX += adX
+        avg_sign_AdX += adX + adX.subs(tau, -tau)
+    avg_AdX = sp.simplify(avg_AdX / sp.Integer(24))
+    avg_sign_AdX = sp.simplify(avg_sign_AdX / sp.Integer(48))
+
+    # Compare tau^4 coefficient against Q(X) = -(1/24) sum_{j<k} [C_jk, [C_jk, X]]
+    Cs = [sp.simplify(I * comm(hs[j], hs[k])) for j in range(4) for k in range(j + 1, 4)]
+    QX = sp.simplify(-sum((comm(C, comm(C, X)) for C in Cs), sp.zeros(2, 2)) / sp.Integer(24))
+
+    for k in (1, 2, 3):
+        assert avg_AdX.applyfunc(lambda e: sp.expand(e).coeff(tau, k)) == sp.zeros(2, 2)
+    c4_avg = avg_AdX.applyfunc(lambda e: sp.expand(e).coeff(tau, 4))
+    c5_avg = avg_AdX.applyfunc(lambda e: sp.expand(e).coeff(tau, 5))
+    c5_sign = avg_sign_AdX.applyfunc(lambda e: sp.expand(e).coeff(tau, 5))
+    assert sp.simplify(c4_avg - QX) == sp.zeros(2, 2)
+    assert c5_avg != sp.zeros(2, 2)
+    assert c5_sign == sp.zeros(2, 2)
+
     return {
         "order1_vanishes": True,
         "order3_nonzero_for_raw_word": True,
         "order3_invariant_under_reversal": True,
         "order3_flips_under_sign_inversion": True,
         "sign_symmetrized_pair_cancels_order3": True,
+        "uniform_twirl_cancels_order3_identically": True,
+        "uniform_twirl_order4_equals_Q": True,
+        "uniform_twirl_order5_nonzero": True,
+        "sign_and_order_twirl_cancels_order5": True,
     }
 
 
