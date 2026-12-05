@@ -1,4 +1,4 @@
-"""AST zero-float audit for python/verify_exact.py and zero-viXra invariant check."""
+"""AST zero-float audit for python/verify_exact.py and canonical-citation hygiene check."""
 
 from __future__ import annotations
 
@@ -40,15 +40,13 @@ def test_verify_exact_zero_float_ast() -> None:
                 raise AssertionError(f"Forbidden import from {node.module} at line {node.lineno}")
 
 
-def test_zero_vixra_across_repository() -> None:
+def test_zero_legacy_preprint_refs_across_repository() -> None:
     text_exts = {".tex", ".bib", ".md", ".txt", ".json", ".lean", ".py", ".cff", ".yml", ".yaml"}
     hits = []
     for path in sorted(REPO_ROOT.rglob("*")):
         if not path.is_file():
             continue
         if ".git" in path.parts or "__pycache__" in path.parts or ".pytest_cache" in path.parts:
-            continue
-        if path.name == "test_zero_float_ast.py":
             continue
         if path.suffix.lower() in text_exts:
             content = path.read_text(encoding="utf-8", errors="ignore")
