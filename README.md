@@ -10,8 +10,8 @@ This repository accompanies Version `v2` of *Matrix Isoperimetry and Diffusion f
 
 1. **Standalone Zero-Mathlib Lean 4.36.0 Formalization (`lean/`)**:
    - `ExactComplex.lean`: Exact Gaussian integers $\mathbb{Z}[i]$ and finite-sum algebra.
-   - `SymplecticPolygon.lean`: Arbitrary-dimension complex Cauchy--Schwarz, exact $m=3$ arbitrary-dimension Symplectic Polygon Inequality (`symplectic_triangle_isoperimetry`), and closed-loop area reductions ($m=3, 4$).
-   - `InversionCovariance.lean`: Complete all-$m$ proof of **Theorem 8.1** (exact $1/12$ operator-valued curvature-frame covariance `curvature_frame_covariance_all_m` and zero-mean theorem `curvature_mean_zero_all_m` over $S_m$).
+   - `SymplecticPolygon.lean`: Arbitrary-dimension complex Cauchy--Schwarz, exact $m=3$ arbitrary-dimension Symplectic Polygon Inequality over integer-norm triples in $\mathbb{Z}[i]^D$ (`symplectic_triangle_isoperimetry`), and closed-loop area reductions ($m=3, 4$).
+   - `InversionCovariance.lean`: Complete all-$m$ combinatorial proof of **Theorem 8.1** over integer antisymmetric vertex-balanced matrices (`curvature_frame_covariance_all_m` and `curvature_mean_zero_all_m` over $S_m$).
    - `MatrixAlgebra.lean`: Exact $d \times d$ matrix algebra over $\mathbb{Z}[i]$, reversal antisymmetry, sign-inversion symmetry, endpoint balance closure (`balance_closure_append`, `balance_closure_prepend`), exact Theorem 5.1 factor-of-2 block commutator (`block_symplectic_factor_two`), and Theorem 10.1 Dirichlet form (`frame_dirichlet_form`).
    - `ExactWitnesses.lean`: Kernel-checked exact witnesses for the tetrahedral Pauli architecture (24 permutations, $\mathbb{E}\|H_\sigma\|_2^2 = 32$, primitive $\mathrm{Fix}(Q) = \mathbb{C} I$, gap $64/3$), qutrit & rank-4 Theorem 5.1 saturation, multi-block witness separation $\mathrm{osc}_{\mathcal{A}}(F) = 3 < 4$, and interior-insertion balance-closure counterexample.
    - `AuditAxioms.lean`: Axiom audit confirming zero `sorryAx`, zero `native_decide`, and zero custom axioms across all 29 main theorems.
