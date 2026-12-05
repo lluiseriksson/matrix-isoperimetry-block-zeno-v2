@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this manuscript, formalization, or verification code, please cite the canonical AIRR record."
 type: software
 title: "Matrix Isoperimetry and Diffusion from Forgotten Order in Block-Zeno Dynamics (v2 Verification Suite)"
-version: "v1.0.2"
+version: "v1.0.3"
 date-released: "2026-12-05"
 license: "MIT"
 url: "https://airr.science/papers/ARR-2026-2JJFS9HNTT87DAGC/"

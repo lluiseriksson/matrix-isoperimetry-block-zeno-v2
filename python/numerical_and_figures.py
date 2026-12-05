@@ -300,7 +300,7 @@ def generate_figure1(twirl_data: Dict[str, object], out_pdf: Path) -> None:
     ax.plot(ms, prices, "o-", color="#1f4e79", markersize=3.5, linewidth=1.4, label=r"$\sqrt{m\tan(\pi/m)}$")
     ax.axhline(math.sqrt(math.pi), color="#b22222", linestyle="--", linewidth=1.2, label=r"$\sqrt{\pi}\approx 1.772$")
     ax.set_xlabel(r"number of kicks $m$")
-    ax.set_ylabel(r"sharp action price $S_* / \sqrt{\mathrm{osc}(H_\sigma)}$")
+    ax.set_ylabel(r"sharp action price $S_*\,/\,\sqrt{\mathrm{osc}_{\mathcal{A}}(H_\sigma)}$")
     ax.set_title("(a) Dimension-free isoperimetry")
     ax.set_xlim(2, 31)
     ax.set_ylim(1.70, 2.34)
